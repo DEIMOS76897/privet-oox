@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>METANIT.COM</title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <div id="message"></div>
+     <p>
+        Введите имя:
+
+        <input name="username" id="username" />
+    </p>
+     <p>
+        Введите возраст:
+
+        <input name="userage" id="userage" type="number" />
+    </p>
+    <p>
+        Введите почту:
+
+        <input name="useremail" id="useremail" type="text" />
+    </p>
+    <button onclick="send()">Отправить</button>
+<script>
+    async function send(){
+
+        // получаем введеное в поле имя и возраст
+        const username = document.getElementById("username").value;
+        const userage = document.getElementById("userage").value;
+        const useremail = document.getElementById("useremail").value;
+
+        // отправляем запрос
+        const response = await fetch("/hello", {
+                method: "POST",
+                headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: username,
+                    age: userage,
+                    email:useremail
+                })
+            });
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById("message").textContent = JSON.stringify(data);
+            }
+            else
+                console.log(response);
+    }
+</script>
+</body>
+</html>
